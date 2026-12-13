@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈默 · 全栈工程师</title>
+<!-- 内容为占位示例，请替换为真实信息 -->
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --purple:#5200FF; --yellow:#F8E000; --ink:#08080D; --paper:#fff;
+    --border:3px solid #08080D; --shadow:4px 4px 0 #08080D;
+  }
+  body { font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--yellow); color:var(--ink); line-height:1.4; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+  /* Hero */
+  .hero { background:var(--purple); border-bottom:var(--border); padding:48px 0; }
+  .hero .kicker { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); background:var(--yellow); border:var(--border); box-shadow:var(--shadow); padding:4px 12px; margin-bottom:24px; }
+  .hero h1 { font-size:clamp(64px,12vw,160px); font-weight:800; letter-spacing:-.03em; line-height:.9; color:var(--paper); }
+  .hero h1 .en { display:block; font-size:clamp(24px,4vw,48px); font-weight:600; letter-spacing:-.02em; color:var(--yellow); margin-top:8px; }
+  .hero .tagline { font-size:clamp(18px,2.5vw,28px); font-weight:700; color:var(--paper); margin-top:24px; max-width:720px; }
+  .hero .meta { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
+  .hero .meta span { font-size:13px; font-weight:700; color:var(--ink); background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:4px 12px; }
+
+  /* Sections */
+  section { padding:48px 0; border-bottom:var(--border); }
+  section:nth-child(odd) { background:var(--paper); }
+  section:nth-child(even) { background:var(--yellow); }
+  .sec-head { display:flex; align-items:baseline; gap:16px; margin-bottom:32px; }
+  .sec-head h2 { font-size:clamp(32px,5vw,64px); font-weight:800; letter-spacing:-.03em; }
+  .sec-head .num { font-size:14px; font-weight:700; color:var(--purple); background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:4px 12px; }
+
+  /* Skills */
+  .skills { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .skill { background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:24px; }
+  .skill:nth-child(2) { background:var(--purple); color:var(--paper); }
+  .skill:nth-child(2) h3 { color:var(--yellow); }
+  .skill h3 { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--purple); margin-bottom:16px; }
+  .skill ul { list-style:none; }
+  .skill li { font-size:15px; font-weight:700; padding:8px 0; border-bottom:2px solid #ddd; }
+  .skill li:last-child { border-bottom:none; }
+  .skill:nth-child(2) li { border-bottom-color:#6b3fff; }
+
+  /* Projects */
+  .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .proj { background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:24px; }
+  .proj:nth-child(2) { background:var(--yellow); }
+  .proj .name { font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .proj .stack { font-size:12px; font-weight:700; color:var(--purple); margin:8px 0 12px; }
+  .proj .desc { font-size:14px; line-height:1.5; }
+  .proj .stat { margin-top:16px; padding-top:12px; border-top:2px solid #ddd; font-size:13px; font-weight:700; color:var(--purple); }
+
+  /* Experience */
+  .exp { display:flex; flex-direction:column; gap:24px; }
+  .exp-item { background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:24px; display:grid; grid-template-columns:200px 1fr; gap:24px; }
+  .exp-item:nth-child(2) { background:var(--purple); color:var(--paper); }
+  .exp-item:nth-child(2) .role { color:var(--yellow); }
+  .exp-item:nth-child(2) .company { color:var(--yellow); }
+  .exp-item:nth-child(2) .desc { color:var(--paper); }
+  .exp-item .time { font-size:13px; font-weight:700; color:var(--purple); }
+  .exp-item .role { font-size:20px; font-weight:800; letter-spacing:-.01em; }
+  .exp-item .company { font-size:14px; font-weight:700; color:var(--purple); margin-top:4px; }
+  .exp-item .desc { font-size:14px; margin-top:8px; }
+
+  /* Contact */
+  .contact { background:var(--purple); border-bottom:none; }
+  .contact .sec-head h2 { color:var(--paper); }
+  .contact .links { display:flex; flex-wrap:wrap; gap:24px; }
+  .contact a { font-size:clamp(20px,3vw,32px); font-weight:800; color:var(--ink); background:var(--yellow); border:var(--border); box-shadow:var(--shadow); padding:8px 16px; text-decoration:none; }
+  .contact a:hover { background:var(--paper); }
+  footer { background:var(--ink); color:#666; font-size:12px; padding:24px 0; }
+
+  @media (max-width:768px) {
+    .skills, .projects { grid-template-columns:1fr; }
+    .exp-item { grid-template-columns:1fr; gap:8px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">Full-Stack Engineer · Shanghai</div>
+  <h1>陈默<span class="en">CHEN MO</span></h1>
+  <p class="tagline">从数据库到像素，构建可靠的系统。8 年经验，3 个代表项目，开源 2.3k ★。</p>
+  <div class="meta"><span>8 年经验</span><span>3 个代表项目</span><span>开源 2.3k ★</span><span>上海</span></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="num">01</span><h2>技能栈</h2></div>
+  <div class="skills">
+    <div class="skill"><h3>前端</h3><ul><li>TypeScript</li><li>React / Next.js</li><li>Tailwind CSS</li><li>WebGL / Three.js</li></ul></div>
+    <div class="skill"><h3>后端</h3><ul><li>Node.js</li><li>Go</li><li>PostgreSQL / Redis</li><li>GraphQL</li></ul></div>
+    <div class="skill"><h3>基础设施</h3><ul><li>Docker / Kubernetes</li><li>AWS</li><li>CI/CD</li><li>可观测性</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="num">02</span><h2>项目经历</h2></div>
+  <div class="projects">
+    <div class="proj"><div class="name">Lattice</div><div class="stack">React · Node.js · CRDT · PostgreSQL</div><p class="desc">实时协作数据平台，支持多人同时编辑与冲突合并。</p><div class="stat">日活 20k+ · p99 120ms</div></div>
+    <div class="proj"><div class="name">Harbor</div><div class="stack">Go · Docker · K8s</div><p class="desc">开源 API 网关，支持限流、熔断与可观测性。</p><div class="stat">GitHub 2.3k ★ · 40+ 贡献者</div></div>
+    <div class="proj"><div class="name">Pulse</div><div class="stack">Next.js · ClickHouse</div><p class="desc">轻量可观测性面板，支持指标、日志与追踪。</p><div class="stat">日摄入 50M 事件</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="num">03</span><h2>工作经验</h2></div>
+  <div class="exp">
+    <div class="exp-item"><div class="time">2021 – 至今</div><div><div class="role">高级全栈工程师</div><div class="company">云启科技 · SaaS 协作工具</div><p class="desc">主导实时协作引擎架构，带领 6 人团队交付核心功能。</p></div></div>
+    <div class="exp-item"><div class="time">2018 – 2021</div><div><div class="role">全栈工程师</div><div class="company">数联信息 · 数据中台</div><p class="desc">搭建数据接入管道，日摄入 50M 事件，支撑 20+ 业务线。</p></div></div>
+    <div class="exp-item"><div class="time">2016 – 2018</div><div><div class="role">前端工程师</div><div class="company">光合互动 · 营销科技</div><p class="desc">负责营销活动页与组件库，支撑 100+ 场活动上线。</p></div></div>
+  </div>
+</div></section>
+
+<section class="contact"><div class="wrap">
+  <div class="sec-head"><h2>联系方式</h2></div>
+  <div class="links">
+    <a href="mailto:hi@chenmo.dev">hi@chenmo.dev</a>
+    <a href="https://github.com/chenmo">GitHub</a>
+    <a href="https://x.com/chenmo_dev">X</a>
+    <a href="javascript:void(0)">微信 chenmo_dev</a>
+  </div>
+</div></section>
+<footer><div class="wrap">内容为占位示例，请替换为真实信息 · © 2026 陈默</div></footer>
+</body>
+</html>

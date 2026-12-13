@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三方向初稿 · 缩略图（6 候选）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif; background:#f2f0ec; padding:40px; }
+  h1 { font-size:24px; font-weight:700; margin-bottom:8px; }
+  p.note { font-size:14px; color:#555; margin-bottom:32px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1400px; margin:0 auto; }
+  .card { border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  .card .label { padding:12px 16px; font-size:13px; font-weight:600; background:#fff; border-top:1px solid #eee; }
+  .card .label small { display:block; font-weight:400; color:#777; margin-top:2px; }
+  .thumb { height:220px; position:relative; overflow:hidden; }
+
+  /* A1 Editorial Brutalism */
+  .a1 { background:#fff; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+  .a1 .name { font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .a1 .sub { font-size:13px; color:#0000EE; text-decoration:underline; margin-top:6px; }
+  .a1 .rules { border-top:1px solid #000; border-bottom:1px solid #000; padding:10px 0; font-size:11px; display:flex; gap:16px; }
+  .a1 .tag { font-size:11px; color:#666; }
+
+  /* A2 Swiss International */
+  .a2 { background:#f5f4f0; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+  .a2 .name { font-size:40px; font-weight:600; letter-spacing:-.02em; }
+  .a2 .sub { font-size:13px; color:#1a3a5c; margin-top:6px; }
+  .a2 .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; border-top:1px solid #ccc; padding-top:12px; }
+  .a2 .cell { font-size:11px; color:#555; }
+  .a2 .cell b { display:block; color:#1a3a5c; font-weight:600; }
+
+  /* B1 Dark Terminal */
+  .b1 { background:#0d1117; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+  .b1 .bar { display:flex; gap:6px; margin-bottom:12px; }
+  .b1 .dot { width:10px; height:10px; border-radius:50%; }
+  .b1 .dot:nth-child(1){background:#ff5f56} .b1 .dot:nth-child(2){background:#ffbd2e} .b1 .dot:nth-child(3){background:#27c93f}
+  .b1 .name { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:32px; font-weight:700; color:#e6edf3; }
+  .b1 .name span { color:#00a33e; }
+  .b1 .sub { font-family:ui-monospace,monospace; font-size:12px; color:#8b949e; margin-top:6px; }
+  .b1 .keys { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .b1 .key { font-family:ui-monospace,monospace; font-size:10px; color:#00a33e; border:1px solid #00a33e; padding:2px 8px; border-radius:4px; }
+
+  /* B2 Light Minimal */
+  .b2 { background:#fafafa; padding:24px; display:flex; flex-direction:column; justify-content:center; }
+  .b2 .name { font-size:36px; font-weight:600; letter-spacing:-.02em; }
+  .b2 .sub { font-size:13px; color:#444; margin-top:8px; line-height:1.5; }
+  .b2 .accent { width:48px; height:4px; background:#e07b39; margin-top:16px; border-radius:2px; }
+  .b2 .links { margin-top:16px; display:flex; gap:12px; font-size:11px; color:#e07b39; }
+
+  /* C1 Neo-Brutalism */
+  .c1 { background:#5200FF; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+  .c1 .name { font-size:38px; font-weight:800; color:#fff; letter-spacing:-.02em; }
+  .c1 .sub { font-size:12px; color:#F8E000; margin-top:6px; font-weight:600; }
+  .c1 .cards { display:flex; gap:8px; margin-top:14px; }
+  .c1 .pill { border:2px solid #000; background:#fff; padding:4px 10px; font-size:10px; font-weight:700; box-shadow:3px 3px 0 #000; }
+
+  /* C2 Dark Poster */
+  .c2 { background:#111; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+  .c2 .name { font-size:42px; font-weight:800; color:#F5F0E8; letter-spacing:-.03em; line-height:1; }
+  .c2 .sub { font-size:12px; color:#F5F0E8; margin-top:8px; opacity:.8; }
+  .c2 .stripe { height:6px; background:#E07B39; margin-top:14px; }
+  .c2 .meta { display:flex; gap:16px; margin-top:12px; font-size:10px; color:#999; }
+</style>
+</head>
+<body>
+<h1>三方向初稿 · 6 候选缩略图</h1>
+<p class="note">三套逻辑各出两个候选：最佳设计师 ×2（A1 大胆 / A2 克制）、现实参照 ×2（B1 终端 / B2 极简）、秒数轮盘 ×2（C1 新粗野 / C2 暗色海报）。挑最强、彼此最不一样的三张做完整版。</p>
+<div class="grid">
+  <div class="card"><div class="thumb a1">
+    <div><div class="name">陈默<br>CHEN MO</div><div class="sub">全栈工程师 · 从数据库到像素</div></div>
+    <div class="rules"><span>8 年经验</span><span>3 个代表项目</span><span>开源 2.3k ★</span></div>
+    <div class="tag">A1 · Editorial Brutalism（最佳设计师 × 大胆）</div>
+  </div><div class="label">A1 · 编辑粗野主义<small>黑白 + 超链接蓝，巨号字压小正文，规则线分栏</small></div></div>
+
+  <div class="card"><div class="thumb a2">
+    <div><div class="name">陈默</div><div class="sub">全栈工程师 · 上海</div></div>
+    <div class="grid">
+      <div class="cell"><b>前端</b>React · Next.js</div>
+      <div class="cell"><b>后端</b>Node.js · Go</div>
+      <div class="cell"><b>基础设施</b>Docker · K8s</div>
+    </div>
+  </div><div class="label">A2 · 瑞士国际主义（最佳设计师 × 克制）<small>米白底 + 墨蓝点缀，网格分栏，克制专业</small></div></div>
+
+  <div class="card"><div class="thumb b1">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div><div class="name"><span>~/</span>chen-mo</div><div class="sub">full-stack engineer · 8 yrs · shanghai</div></div>
+    <div class="keys"><span class="key">TypeScript</span><span class="key">React</span><span class="key">Go</span><span class="key">K8s</span></div>
+  </div><div class="label">B1 · 暗色终端（现实参照 × 开发者）<small>终端窗口 + 等宽字 + 语法色，内容即气质</small></div></div>
+
+  <div class="card"><div class="thumb b2">
+    <div class="name">陈默</div>
+    <div class="sub">全栈工程师。从数据库到像素，构建可靠的系统。<br>8 年经验，3 个代表项目，开源 2.3k ★。</div>
+    <div class="accent"></div>
+    <div class="links"><span>GitHub</span><span>X</span><span>邮件</span></div>
+  </div><div class="label">B2 · 浅色极简（现实参照 × 个人站）<small>米白底 + 单点缀色，大量留白，克制</small></div></div>
+
+  <div class="card"><div class="thumb c1">
+    <div><div class="name">陈默</div><div class="sub">全栈工程师 · 从数据库到像素</div></div>
+    <div class="cards"><span class="pill">React</span><span class="pill">Go</span><span class="pill">K8s</span><span class="pill">AWS</span></div>
+  </div><div class="label">C1 · 新粗野主义（秒数轮盘 × 大胆）<small>电光紫 + 亮黄撞色，粗描边硬投影，高能量</small></div></div>
+
+  <div class="card"><div class="thumb c2">
+    <div><div class="name">陈默<br>CHEN MO</div><div class="sub">全栈工程师 · 从数据库到像素，构建可靠的系统</div></div>
+    <div><div class="stripe"></div><div class="meta"><span>8 年经验</span><span>3 个项目</span><span>开源 2.3k ★</span></div></div>
+  </div><div class="label">C2 · 暗色海报（秒数轮盘 × 海报感）<small>暗底 + 暖白 + 橙条纹，巨字海报感</small></div></div>
+</div>
+</body>
+</html>
